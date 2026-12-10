@@ -26,7 +26,7 @@ jobs:
     steps:
       - name: Download dist artifact from verify run
         if: github.event_name == 'workflow_run'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist
@@ -34,15 +34,15 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
 
       # Manual dispatch has no verify run to pull an artifact from — build it here.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: github.event_name == 'workflow_dispatch'
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         if: github.event_name == 'workflow_dispatch'
         with:
           version: 11
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: github.event_name == 'workflow_dispatch'
         with:
           node-version: 22
